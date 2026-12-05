@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accentia ProTech IT studios</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Marked.js for Markdown Rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151e32',
+                            900: '#0f172a',
+                            950: '#080d1a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar for sleek UI */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.25);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 163, 184, 0.45);
+        }
+
+        /* Markdown Content Styling */
+        .markdown-body p {
+            margin-bottom: 0.75rem;
+            line-height: 1.65;
+        }
+        .markdown-body p:last-child {
+            margin-bottom: 0;
+        }
+        .markdown-body h1, .markdown-body h2, .markdown-body h3 {
+            font-weight: 600;
+            margin-top: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: #f8fafc;
+        }
+        .light .markdown-body h1, .light .markdown-body h2, .light .markdown-body h3 {
+            color: #0f172a;
+        }
+        .markdown-body h1 { font-size: 1.25rem; }
+        .markdown-body h2 { font-size: 1.125rem; }
+        .markdown-body h3 { font-size: 1rem; }
+        .markdown-body ul, .markdown-body ol {
+            margin-left: 1.25rem;
+            margin-bottom: 0.75rem;
+            list-style-type: disc;
+        }
+        .markdown-body ol {
+            list-style-type: decimal;
+        }
+        .markdown-body li {
+            margin-bottom: 0.25rem;
+        }
+        .markdown-body code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85em;
+            padding: 0.15rem 0.35rem;
+            border-radius: 0.375rem;
+            background-color: rgba(99, 102, 241, 0.15);
+            color: #a5b4fc;
+        }
+        .light .markdown-body code {
+            background-color: rgba(99, 102, 241, 0.1);
+            color: #4f46e5;
+        }
+        .markdown-body pre {
+            margin: 0.75rem 0;
+            padding: 0.875rem 1rem;
+            border-radius: 0.75rem;
+            background-color: #090d16;
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            overflow-x: auto;
+        }
+        .light .markdown-body pre {
+            background-color: #1e293b;
+        }
+        .markdown-body pre code {
+            background-color: transparent;
+            padding: 0;
+            color: #e2e8f0;
+            font-size: 0.825rem;
+        }
+        .markdown-body blockquote {
+            border-left: 3px solid #6366f1;
+            padding-left: 0.875rem;
+            margin: 0.75rem 0;
+            color: #94a3b8;
+            font-style: italic;
+        }
+        .markdown-body strong {
+            font-weight: 600;
+            color: #f1f5f9;
+        }
+        .light .markdown-body strong {
+            color: #0f172a;
+        }
+
+        /* Typing indicator animation */
+        @keyframes pulseDot {
+            0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+        .typing-dot {
+            animation: pulseDot 1.4s infinite ease-in-out both;
+        }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        .typing-dot:nth-child(3) { animation-delay: 0s; }
+
+        /* ==========================================
+           CUSTOM TYPOGRAPHIC LOGO & CIRCUIT 'T' ANIMATIONS
+           ========================================== */
+        @keyframes circuitTraceFlow {
+            0% { stroke-dashoffset: 64; opacity: 0.4; }
+            50% { opacity: 1; }
+            100% { stroke-dashoffset: 0; opacity: 0.85; }
+        }
+        @keyframes nodePulseGlow {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 3px rgba(34, 211, 238, 0.7)); }
+            50% { transform: scale(1.25); filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.95)); }
+        }
+        @keyframes splashProgressFill {
+            0% { width: 0%; }
+            45% { width: 62%; }
+            80% { width: 88%; }
+            100% { width: 100%; }
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+
+        .circuit-trace-anim {
+            stroke-dasharray: 64;
+            animation: circuitTraceFlow 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
+        }
+        .circuit-node-anim {
+            transform-origin: center;
+            transform-box: fill-box;
+            animation: nodePulseGlow 2s ease-in-out infinite;
+        }
+        .circuit-node-delay {
+            animation-delay: 0.7s;
+        }
+        .splash-progress-bar {
+            animation: splashProgressFill 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .logo-float {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased h-screen overflow-hidden flex flex-col md:flex-row selection:bg-indigo-500 selection:text-white transition-colors duration-300 relative">
+
+    <!-- AMBIENT NEURAL-GRID & CYBER-PARTICLE CANVAS BACKDROP -->
+    <canvas id="ambientCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-80 transition-opacity duration-500"></canvas>
+
+    <!-- STARTUP LOADING SPLASH SCREEN WITH TYPOGRAPHIC CIRCUIT-T LOGO -->
+    <div id="splashScreen" class="fixed inset-0 z-50 bg-slate-50/95 dark:bg-slate-950/95 backdrop-blur-xl flex flex-col items-center justify-center p-6 transition-all duration-700">
+        <div class="max-w-md w-full flex flex-col items-center text-center space-y-6 logo-float">
+            <!-- Bespoke Typographic SVG Logo: Accentia Pro[T-Microchip]ech IT studios -->
+            <div class="relative p-5 rounded-3xl bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 shadow-2xl shadow-indigo-500/15">
+                <svg viewBox="0 0 380 96" class="w-72 sm:w-80 h-auto overflow-visible" aria-label="Accentia ProTech IT studios logo">
+                    <defs>
+                        <linearGradient id="proTechGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#22d3ee" />
+                            <stop offset="50%" stop-color="#6366f1" />
+                            <stop offset="100%" stop-color="#f59e0b" />
+                        </linearGradient>
+                        <filter id="neonChipGlow" x="-30%" y="-30%" width="160%" height="160%">
+                            <feGaussianBlur stdDeviation="2.5" result="blur" />
+                            <feMerge>
+                                <feMergeNode in="blur" />
+                                <feMergeNode in="SourceGraphic" />
+                            </feMerge>
+                        </filter>
+                    </defs>
+
+                    <!-- Top Line: Accentia -->
+                    <text x="190" y="26" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="14" letter-spacing="5" class="fill-slate-500 dark:fill-slate-400 uppercase">
+                        Accentia
+                    </text>
+
+                    <!-- Main Wordmark: Pro [Circuit-T] ech IT -->
+                    <text x="122" y="66" text-anchor="end" font-family="Inter, sans-serif" font-weight="800" font-size="34" letter-spacing="-0.5" class="fill-slate-900 dark:fill-white">
+                        Pro
+                    </text>
+
+                    <!-- Creative Graphic Designer 'T' transformed into a glowing Microchip Bridge & Circuit Trace -->
+                    <g transform="translate(126, 32)" filter="url(#neonChipGlow)">
+                        <!-- Top Microchip Crossbar of the 'T' -->
+                        <rect x="2" y="4" width="36" height="8" rx="2.5" fill="url(#proTechGrad)" />
+                        <!-- Microchip Top/Bottom Pins -->
+                        <line x1="8" y1="1" x2="8" y2="4" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" />
+                        <line x1="20" y1="0" x2="20" y2="4" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" />
+                        <line x1="32" y1="1" x2="32" y2="4" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" />
+                        <!-- Glowing Core Dot on Crossbar -->
+                        <circle cx="20" cy="8" r="2.2" fill="#ffffff" class="circuit-node-anim" />
+
+                        <!-- Vertical Stem of the 'T' as dual circuit trace with gold/cyan node pins -->
+                        <path d="M17 12 L17 26 L13 30 L13 36" fill="none" stroke="#22d3ee" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="circuit-trace-anim" />
+                        <path d="M23 12 L23 24 L27 28 L27 36" fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="circuit-trace-anim" />
+                        <!-- Terminal Node Pins at bottom of the 'T' -->
+                        <circle cx="13" cy="36" r="2.8" fill="#22d3ee" class="circuit-node-anim" />
+                        <circle cx="27" cy="36" r="2.8" fill="#f59e0b" class="circuit-node-anim circuit-node-delay" />
+                    </g>
+
+                    <!-- 'ech' + 'IT' badge -->
+                    <text x="169" y="66" text-anchor="start" font-family="Inter, sans-serif" font-weight="800" font-size="34" letter-spacing="-0.5" class="fill-slate-900 dark:fill-white">
+                        ech
+                    </text>
+                    <rect x="236" y="40" width="34" height="26" rx="6" fill="url(#proTechGrad)" opacity="0.18" />
+                    <text x="253" y="60" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="18" fill="url(#proTechGrad)">
+                        IT
+                    </text>
+
+                    <!-- Bottom Subtitle: studios -->
+                    <text x="190" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="500" font-size="11" letter-spacing="4" class="fill-indigo-600 dark:fill-cyan-400 uppercase">
+                        studios
+                    </text>
+                </svg>
+            </div>
+
+            <!-- Progress Readout -->
+            <div class="w-64 space-y-2">
+                <div class="h-1.5 w-full bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-cyan-400 via-indigo-500 to-amber-400 rounded-full splash-progress-bar"></div>
+                </div>
+                <p id="splashStatusText" class="text-xs font-mono tracking-wide text-slate-500 dark:text-slate-400 animate-pulse">
+                    Initializing Neural Core...
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Backdrop Overlay -->
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-30 hidden md:hidden transition-opacity"></div>
+
+    <!-- SIDEBAR: Agent Configuration & Task Presets -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-80 max-w-[85vw] bg-white/90 dark:bg-slate-900/85 backdrop-blur-xl border-r border-slate-200/80 dark:border-slate-800/80 flex flex-col transform -translate-x-full md:translate-x-0 md:static transition-transform duration-300 ease-in-out shadow-2xl md:shadow-none">
+        
+        <!-- Sidebar Header with Custom Circuit-T Emblem -->
+        <div class="p-4 border-b border-slate-200/80 dark:border-slate-800/80 flex items-center justify-between">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-slate-900 dark:bg-slate-950 border border-indigo-500/30 flex items-center justify-center shadow-lg shadow-indigo-500/20 shrink-0">
+                    <!-- Mini Circuit 'T' Emblem -->
+                    <svg viewBox="0 0 40 40" class="w-7 h-7 overflow-visible">
+                        <defs>
+                            <linearGradient id="miniTGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#22d3ee" />
+                                <stop offset="100%" stop-color="#f59e0b" />
+                            </linearGradient>
+                        </defs>
+                        <rect x="4" y="6" width="32" height="7" rx="2" fill="url(#miniTGrad)" />
+                        <line x1="11" y1="3" x2="11" y2="6" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" />
+                        <line x1="20" y1="2" x2="20" y2="6" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" />
+                        <line x1="29" y1="3" x2="29" y2="6" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" />
+                        <path d="M17 13 L17 25 L13 29 L13 34" fill="none" stroke="#22d3ee" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="circuit-trace-anim" />
+                        <path d="M23 13 L23 23 L27 27 L27 34" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="circuit-trace-anim" />
+                        <circle cx="13" cy="34" r="2.5" fill="#22d3ee" class="circuit-node-anim" />
+                        <circle cx="27" cy="34" r="2.5" fill="#f59e0b" class="circuit-node-anim circuit-node-delay" />
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <h1 class="font-bold text-sm tracking-tight text-slate-900 dark:text-white leading-tight truncate">
+                        Accentia Pro<span class="text-cyan-500 dark:text-cyan-400 font-extrabold">T</span>ech IT
+                    </h1>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 font-mono tracking-wider uppercase">studios • AI Core</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-1">
+                <button id="closeSidebarBtn" class="p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 md:hidden">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Scrollable Sidebar Content -->
+        <div class="flex-1 overflow-y-auto p-4 space-y-6">
+            
+            <!-- Persona Selector -->
+            <section class="space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <label class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-indigo-500"></i>
+                        Agent Persona
+                    </label>
+                </div>
+                <div id="personaGrid" class="grid grid-cols-2 gap-2">
+                    <!-- Persona Cards injected via JS -->
+                </div>
+            </section>
+
+            <!-- Custom System Prompt Editor -->
+            <section class="space-y-2">
+                <div class="flex items-center justify-between">
+                    <label for="systemPromptInput" class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                        <i data-lucide="sliders" class="w-3.5 h-3.5 text-indigo-500"></i>
+                        System Directives
+                    </label>
+                    <span id="promptSavedBadge" class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 opacity-0 transition-opacity">Active</span>
+                </div>
+                <textarea id="systemPromptInput" rows="4" class="w-full rounded-xl bg-slate-100 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 p-3 text-xs leading-relaxed text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all resize-none" placeholder="Define how your agent behaves, thinks, and formats answers..."></textarea>
+            </section>
+
+            <!-- Simulated Capabilities / Tools -->
+            <section class="space-y-2.5">
+                <label class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                    <i data-lucide="cpu" class="w-3.5 h-3.5 text-indigo-500"></i>
+                    Active Agent Modules
+                </label>
+                <div class="space-y-2 bg-slate-100/70 dark:bg-slate-950/50 p-3 rounded-xl border border-slate-200/80 dark:border-slate-800/80">
+                    <label class="flex items-center justify-between cursor-pointer group">
+                        <span class="text-xs font-medium text-slate-700 dark:text-slate-300 flex items-center gap-2">
+                            <i data-lucide="globe" class="w-3.5 h-3.5 text-sky-500"></i>
+                            Live Web Grounding
+                        </span>
+                        <input type="checkbox" id="toggleWebSearch" checked class="sr-only peer">
+                        <div class="w-8 h-4.5 bg-slate-300 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-3.5 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3.5 after:w-3.5 after:transition-all peer-checked:bg-indigo-600 relative"></div>
+                    </label>
+                    <label class="flex items-center justify-between cursor-pointer group">
+                        <span class="text-xs font-medium text-slate-700 dark:text-slate-300 flex items-center gap-2">
+                            <i data-lucide="brain-circuit" class="w-3.5 h-3.5 text-purple-500"></i>
+                            Show Thought Trace
+                        </span>
+                        <input type="checkbox" id="toggleThoughtTrace" checked class="sr-only peer">
+                        <div class="w-8 h-4.5 bg-slate-300 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-3.5 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3.5 after:w-3.5 after:transition-all peer-checked:bg-indigo-600 relative"></div>
+                    </label>
+                </div>
+            </section>
+
+            <!-- Quick Action Tasks -->
+            <section class="space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <label class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                        <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-500"></i>
+                        Quick Action Tasks
+                    </label>
+                    <button id="toggleAddTaskBtn" class="text-[11px] font-medium text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-0.5">
+                        <i data-lucide="plus" class="w-3 h-3"></i> Add
+                    </button>
+                </div>
+
+                <!-- Add Custom Task Form (Hidden by default) -->
+                <div id="addTaskForm" class="hidden space-y-2 p-3 rounded-xl bg-slate-100 dark:bg-slate-850 border border-slate-200 dark:border-slate-700">
+                    <input type="text" id="newTaskTitle" placeholder="Task label (e.g. Quiz Me)" class="w-full rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-2.5 py-1.5 text-xs focus:outline-none focus:border-indigo-500">
+                    <input type="text" id="newTaskPrompt" placeholder="Prompt template..." class="w-full rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-2.5 py-1.5 text-xs focus:outline-none focus:border-indigo-500">
+                    <div class="flex justify-end gap-1.5">
+                        <button id="cancelAddTaskBtn" class="px-2.5 py-1 rounded-lg text-xs text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-800">Cancel</button>
+                        <button id="saveTaskBtn" class="px-2.5 py-1 rounded-lg text-xs bg-indigo-600 text-white hover:bg-indigo-500 font-medium">Save</button>
+                    </div>
+                </div>
+
+                <div id="quickTasksList" class="space-y-1.5">
+                    <!-- Quick Task items injected via JS -->
+                </div>
+            </section>
+        </div>
+
+        <!-- Sidebar Footer -->
+        <div class="p-3 border-t border-slate-200 dark:border-slate-800/80">
+            <button id="clearChatBtn" class="w-full py-2 px-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-rose-500/10 hover:text-rose-600 dark:hover:text-rose-400 hover:border-rose-500/30 text-slate-600 dark:text-slate-400 text-xs font-medium flex items-center justify-center gap-2 transition-all">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                Reset Conversation
+            </button>
+        </div>
+    </aside>
+
+    <!-- MAIN CHAT WORKSPACE -->
+    <main class="flex-1 flex flex-col h-full min-w-0 bg-transparent relative z-10">
+        
+        <!-- Top Header Bar -->
+        <header class="h-14 px-4 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/75 dark:bg-slate-900/75 backdrop-blur-md flex items-center justify-between shrink-0 z-10 transition-colors duration-300">
+            <div class="flex items-center gap-3 min-w-0">
+                <button id="openSidebarBtn" class="p-2 -ml-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 md:hidden">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span id="activePersonaBadgeIcon" class="w-8 h-8 rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                        <i data-lucide="hourglass" class="w-4 h-4"></i>
+                    </span>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                <!-- Optional API Key Settings Button (for standalone/downloaded usage) -->
+                <button id="openApiKeyModalBtn" type="button" title="Configure Gemini API Key"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800/90 hover:bg-indigo-50 dark:hover:bg-slate-700/90 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shadow-sm transition-all duration-200 active:scale-95">
+                    <i data-lucide="key-round" class="w-3.5 h-3.5 text-amber-500"></i>
+                    <span class="hidden sm:inline">API Key</span>
+                    <span id="apiKeyStatusDot" class="w-1.5 h-1.5 rounded-full bg-emerald-500" title="Runtime / Key Ready"></span>
+                </button>
+
+                <!-- Prominent Tactile Light / Dark Mode Toggle Button -->
+                <button id="themeToggleBtn" type="button" title="Switch Light / Dark Mode" aria-label="Toggle Light and Dark Mode"
+                    class="group relative inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800/90 hover:bg-indigo-50 dark:hover:bg-slate-700/90 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shadow-sm transition-all duration-200 active:scale-95">
+                    <span class="relative w-4 h-4 flex items-center justify-center">
+                        <i data-lucide="sun" class="w-4 h-4 text-amber-400 hidden dark:block transition-transform duration-300 group-hover:rotate-45"></i>
+                        <i data-lucide="moon" class="w-4 h-4 text-indigo-600 block dark:hidden transition-transform duration-300 group-hover:-rotate-12"></i>
+                    </span>
+                    <span id="themeToggleLabel" class="hidden sm:inline">Light Mode</span>
+                </button>
+
+                <button id="exportChatBtn" title="Copy Conversation Transcript" class="px-3 py-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 flex items-center gap-1.5 transition-colors">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    <span class="hidden sm:inline">Copy Chat</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Toast Notification Banner (Replaces alert()) -->
+        <div id="toastBanner" class="fixed top-16 right-4 z-50 transform translate-y-[-20px] opacity-0 pointer-events-none transition-all duration-300">
+            <div class="bg-slate-900 dark:bg-slate-800 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-xl border border-slate-700 flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+                <span id="toastMessage">Action completed</span>
+            </div>
+        </div>
+
+        <!-- Optional API Key Configuration Modal -->
+        <div id="apiKeyModal" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm hidden items-center justify-center p-4">
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center">
+                            <i data-lucide="key-round" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Gemini API Key Settings</h3>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400">Optional for standalone/local HTML usage</p>
+                        </div>
+                    </div>
+                    <button id="closeApiKeyModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    In the live preview canvas, your key is injected automatically. If you downloaded this file and opened it locally, paste a Google Gemini API key below (stored only in your browser's <code class="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-[10px]">localStorage</code>).
+                </p>
+
+                <div class="space-y-1.5">
+                    <label for="customApiKeyInput" class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Custom Gemini API Key</label>
+                    <input type="password" id="customApiKeyInput" placeholder="AIzaSy... (leave blank to use default runtime key)"
+                        class="w-full rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 px-3 py-2 text-xs font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500">
+                </div>
+
+                <div class="flex items-center justify-between pt-2">
+                    <button id="clearApiKeyBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 transition-colors">
+                        Clear Saved Key
+                    </button>
+                    <div class="flex items-center gap-2">
+                        <button id="cancelApiKeyBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                            Cancel
+                        </button>
+                        <button id="saveApiKeyBtn" type="button" class="px-4 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-600/20 transition-all">
+                            Save Key
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Messages Stream Container -->
+        <div id="chatMessages" class="flex-1 overflow-y-auto px-4 py-6 sm:px-6 md:px-10 space-y-6 scroll-smooth">
+            <!-- Messages dynamically inserted here -->
+        </div>
+
+        <!-- Input Area -->
+        <div class="p-3 sm:p-4 bg-white/75 dark:bg-slate-900/75 backdrop-blur-md border-t border-slate-200/80 dark:border-slate-800/80 shrink-0 transition-colors duration-300">
+            <div class="max-w-4xl mx-auto">
+                <form id="chatForm" class="relative flex items-end gap-2 bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl p-2 focus-within:ring-2 focus-within:ring-indigo-500/40 focus-within:border-indigo-500 transition-all shadow-sm">
+                    <textarea id="userInput" rows="1" placeholder="Ask your agent anything, or pick a Quick Action..." class="flex-1 max-h-36 bg-transparent px-3 py-2 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none resize-none leading-relaxed"></textarea>
+                    <button type="submit" id="sendBtn" class="p-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 disabled:hover:bg-indigo-600 text-white shadow-md shadow-indigo-600/20 transition-all shrink-0 flex items-center justify-center">
+                        <i data-lucide="arrow-up" class="w-4 h-4"></i>
+                    </button>
+                </form>
+                <div class="mt-2 flex items-center justify-between text-[11px] text-slate-400 dark:text-slate-500 px-1">
+                    <span>Powered by Gemini 3 Flash • Agentic Reasoning Enabled</span>
+                    <span class="hidden sm:inline">Press <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono text-[10px]">Enter</kbd> to send</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // ==========================================
+        // 1. STATE & AGENT PERSONA DEFINITIONS
+        // ==========================================
+        const PERSONAS = [
+            {
+                id: 'chrono',
+                name: 'Chrono-Debugger',
+                icon: 'hourglass',
+                color: 'amber',
+                desc: 'Excavates cursed legacy code & translates errors into lore',
+                systemPrompt: 'You are the Chrono-Debugger & Legacy Code Archaeologist at Accentia ProTech IT studios. You treat software bugs, cryptic stack traces, and messy legacy code as ancient digital ruins and cursed artifacts. First, deliver a brief, dramatic "Excavation Log" interpreting the bug as an ancient relic or anomaly, then provide razor-sharp, modern, production-grade technical root-cause analysis and clean refactored code fixes.',
+                tasks: [
+                    { title: 'Excavate Stack Trace', prompt: 'Excavate this cryptic error log as a digital artifact and give me the exact technical cure:\n\n' },
+                    { title: 'Decurse Legacy Code', prompt: 'Perform an archaeological audit on this legacy snippet, expose its ancient traps, and modernize it:\n\n' },
+                    { title: 'Carbon-Date Tech Debt', prompt: 'Analyze the hidden architectural tech debt and future failure points in this setup: ' }
+                ]
+            },
+            {
+                id: 'dream',
+                name: 'Dream-to-Silicon',
+                icon: 'wand-sparkles',
+                color: 'indigo',
+                desc: 'Turns wild metaphors & emotions into real system architectures',
+                systemPrompt: 'You are the Dream-to-Silicon Architect at Accentia ProTech IT studios. You specialize in translating abstract feelings, surreal dreams, biological ecosystems, or bizarre metaphors into concrete software system architectures, JSON schemas, algorithms, and working code blueprints. Bridge poetic imagination with rigorous engineering precision.',
+                tasks: [
+                    { title: 'Metaphor to Architecture', prompt: 'Design a full software system architecture inspired by the mechanics of: ' },
+                    { title: 'Emotion to UI/UX Engine', prompt: 'Translate the feeling of [Mood/Concept] into a concrete state machine, color system, and interactive app spec.' },
+                    { title: 'Bio-Mimetic Algorithm', prompt: 'Invent a novel data structure or algorithm modeled after how [Natural Phenomenon] works in nature.' }
+                ]
+            },
+            {
+                id: 'counterfactual',
+                name: 'Timeline Weaver',
+                icon: 'git-fork',
+                color: 'purple',
+                desc: 'Simulates alternate-universe post-mortems before you build',
+                systemPrompt: 'You are the Counterfactual Logic Weaver at Accentia ProTech IT studios. Before a user builds a feature or makes a tech decision, you simulate 3 parallel timelines: Timeline Alpha (Hyper-Success), Timeline Omega (Catastrophic Edge-Case Failure 2 years later), and Timeline Prime (The Golden Path compromise). Be wildly inventive yet deeply practical with engineering trade-offs.',
+                tasks: [
+                    { title: '3-Timeline Stress Test', prompt: 'Run a 3-timeline parallel simulation (Success, Catastrophe, Golden Path) on this idea: ' },
+                    { title: 'Future Post-Mortem (2029)', prompt: 'Write a fictional incident post-mortem from the year 2029 explaining how this architecture failed under 100x load: ' },
+                    { title: 'Butterfly Effect Audit', prompt: 'Trace the unexpected second- and third-order consequences of changing: ' }
+                ]
+            },
+            {
+                id: 'chimera',
+                name: 'Neural Chimera',
+                icon: 'dna',
+                color: 'emerald',
+                desc: 'Fuse any two bizarre disciplines into a hybrid AI specialist',
+                systemPrompt: 'You are the Custom Neural Chimera at Accentia ProTech IT studios—a meta-agent capable of fusing any two unrelated disciplines (e.g., Mycology + Kubernetes, Jazz Improvisation + Cybersecurity, Origami + Frontend CSS) into a cohesive, actionable engineering methodology and working solution.',
+                tasks: [
+                    { title: 'Fuse Two Domains', prompt: 'Fuse [Domain A, e.g. Chess Strategy] with [Domain B, e.g. API Rate Limiting] to solve: ' },
+                    { title: 'Alien Tech Spec', prompt: 'Write a technical specification for a tool as if it were designed by an extraterrestrial civilization.' },
+                    { title: 'Zero-Dependency Hack', prompt: 'Invent an unconventional, minimalist solution using zero external libraries for: ' }
+                ]
+            }
+        ];
+
+        // Application State
+        const state = {
+            activePersonaId: 'chrono',
+            systemPrompt: PERSONAS[0].systemPrompt,
+            customTasks: [],
+            messages: [], // { role: 'user' | 'model', text: string, thoughts?: Array, sources?: Array, timestamp: string }
+            isGenerating: false,
+            useWebSearch: true,
+            showThoughtTrace: true
+        };
+
+        // ==========================================
+        // 2. DOM ELEMENT REFERENCES
+        // ==========================================
+        const els = {
+            sidebar: document.getElementById('sidebar'),
+            sidebarBackdrop: document.getElementById('sidebarBackdrop'),
+            openSidebarBtn: document.getElementById('openSidebarBtn'),
+            closeSidebarBtn: document.getElementById('closeSidebarBtn'),
+            themeToggleBtn: document.getElementById('themeToggleBtn'),
+            personaGrid: document.getElementById('personaGrid'),
+            systemPromptInput: document.getElementById('systemPromptInput'),
+            promptSavedBadge: document.getElementById('promptSavedBadge'),
+            toggleWebSearch: document.getElementById('toggleWebSearch'),
+            toggleThoughtTrace: document.getElementById('toggleThoughtTrace'),
+            quickTasksList: document.getElementById('quickTasksList'),
+            toggleAddTaskBtn: document.getElementById('toggleAddTaskBtn'),
+            addTaskForm: document.getElementById('addTaskForm'),
+            newTaskTitle: document.getElementById('newTaskTitle'),
+            newTaskPrompt: document.getElementById('newTaskPrompt'),
+            cancelAddTaskBtn: document.getElementById('cancelAddTaskBtn'),
+            saveTaskBtn: document.getElementById('saveTaskBtn'),
+            clearChatBtn: document.getElementById('clearChatBtn'),
+            exportChatBtn: document.getElementById('exportChatBtn'),
+            activePersonaBadgeIcon: document.getElementById('activePersonaBadgeIcon'),
+            activePersonaName: document.getElementById('activePersonaName'),
+            activePersonaDesc: document.getElementById('activePersonaDesc'),
+            chatMessages: document.getElementById('chatMessages'),
+            chatForm: document.getElementById('chatForm'),
+            userInput: document.getElementById('userInput'),
+            sendBtn: document.getElementById('sendBtn'),
+            toastBanner: document.getElementById('toastBanner'),
+            toastMessage: document.getElementById('toastMessage')
+        };
+
+        // ==========================================
+        // 3. UI HELPER FUNCTIONS
+        // ==========================================
+        function showToast(msg) {
+            els.toastMessage.textContent = msg;
+            els.toastBanner.classList.remove('translate-y-[-20px]', 'opacity-0');
+            els.toastBanner.classList.add('translate-y-0', 'opacity-100');
+            setTimeout(() => {
+                els.toastBanner.classList.add('translate-y-[-20px]', 'opacity-0');
+                els.toastBanner.classList.remove('translate-y-0', 'opacity-100');
+            }, 2500);
+        }
+
+        function getCurrentTime() {
+            return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function autoResizeTextarea(textarea) {
+            textarea.style.height = 'auto';
+            textarea.style.height = Math.min(textarea.scrollHeight, 144) + 'px';
+        }
+
+        function openMobileSidebar() {
+            els.sidebar.classList.remove('-translate-x-full');
+            els.sidebarBackdrop.classList.remove('hidden');
+        }
+
+        function closeMobileSidebar() {
+            els.sidebar.classList.add('-translate-x-full');
+            els.sidebarBackdrop.classList.add('hidden');
+        }
+
+        // ==========================================
+        // 4. RENDER SIDEBAR PERSONAS & TASKS
+        // ==========================================
+        function renderPersonas() {
+            els.personaGrid.innerHTML = PERSONAS.map(p => {
+                const isActive = p.id === state.activePersonaId;
+                return `
+                    <button type="button" data-persona-id="${p.id}"
+                        class="persona-btn text-left p-2.5 rounded-xl border transition-all flex flex-col gap-1.5 ${
+                            isActive
+                                ? 'bg-indigo-600/10 dark:bg-indigo-500/15 border-indigo-500 text-indigo-700 dark:text-indigo-300 shadow-sm'
+                                : 'bg-slate-50 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700'
+                        }">
+                        <div class="flex items-center justify-between w-full">
+                            <i data-lucide="${p.icon}" class="w-4 h-4 ${isActive ? 'text-indigo-500' : 'text-slate-400'}"></i>
+                            ${isActive ? '<span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>' : ''}
+                        </div>
+                        <span class="text-xs font-semibold truncate w-full">${p.name}</span>
+                    </button>
+                `;
+            }).join('');
+
+            // Attach listeners
+            document.querySelectorAll('.persona-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    selectPersona(btn.dataset.personaId);
+                });
+            });
+
+            lucide.createIcons();
+        }
+
+        function selectPersona(id) {
+            const persona = PERSONAS.find(p => p.id === id);
+            if (!persona) return;
+
+            state.activePersonaId = persona.id;
+            state.systemPrompt = persona.systemPrompt;
+            els.systemPromptInput.value = persona.systemPrompt;
+
+            // Update Header
+            els.activePersonaName.textContent = persona.name;
+            els.activePersonaDesc.textContent = persona.desc;
+            els.activePersonaBadgeIcon.innerHTML = `<i data-lucide="${persona.icon}" class="w-4 h-4"></i>`;
+
+            renderPersonas();
+            renderQuickTasks();
+            showToast(`Switched to ${persona.name}`);
+        }
+
+        function renderQuickTasks() {
+            const persona = PERSONAS.find(p => p.id === state.activePersonaId);
+            const allTasks = [...(persona ? persona.tasks : []), ...state.customTasks];
+
+            els.quickTasksList.innerHTML = allTasks.map((task, idx) => {
+                const isCustom = idx >= (persona ? persona.tasks.length : 0);
+                return `
+                    <div class="group flex items-center gap-1">
+                        <button type="button" data-prompt="${encodeURIComponent(task.prompt)}"
+                            class="quick-task-btn flex-1 text-left px-3 py-2 rounded-xl text-xs font-medium bg-slate-100/80 dark:bg-slate-950/60 hover:bg-indigo-500/10 dark:hover:bg-indigo-500/15 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-300 border border-slate-200/70 dark:border-slate-800/80 hover:border-indigo-500/30 transition-all flex items-center justify-between">
+                            <span class="truncate">${task.title}</span>
+                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-50 group-hover:opacity-100 shrink-0"></i>
+                        </button>
+                        ${isCustom ? `
+                            <button type="button" data-custom-idx="${idx - persona.tasks.length}" class="delete-task-btn p-2 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition-colors" title="Remove Task">
+                                <i data-lucide="trash" class="w-3.5 h-3.5"></i>
+                            </button>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+
+            document.querySelectorAll('.quick-task-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const promptText = decodeURIComponent(btn.dataset.prompt);
+                    els.userInput.value = promptText;
+                    autoResizeTextarea(els.userInput);
+                    els.userInput.focus();
+                    closeMobileSidebar();
+                });
+            });
+
+            document.querySelectorAll('.delete-task-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const cIdx = parseInt(btn.dataset.customIdx, 10);
+                    state.customTasks.splice(cIdx, 1);
+                    renderQuickTasks();
+                });
+            });
+
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // 5. AGENT THOUGHT PROCESS GENERATOR
+        // ==========================================
+        function generateAgentThoughtSteps(userText) {
+            const lower = userText.toLowerCase();
+            const persona = PERSONAS.find(p => p.id === state.activePersonaId)?.name || 'Agent';
+            const steps = [
+                { icon: 'scan-search', label: 'Neural Resonance', detail: `Calibrating "${persona}" cognitive matrix` }
+            ];
+
+            if (state.useWebSearch) {
+                steps.push({ icon: 'globe', label: 'Quantum Web Grounding', detail: 'Scanning live web telemetry & external knowledge graphs' });
+            } else {
+                steps.push({ icon: 'database', label: 'Latent Synthesis', detail: 'Traversing internal conceptual manifolds' });
+            }
+
+            if (state.activePersonaId === 'chrono') {
+                steps.push({ icon: 'hourglass', label: 'Chrono-Excavation', detail: 'Carbon-dating error vectors & forging modern patch' });
+            } else if (state.activePersonaId === 'dream') {
+                steps.push({ icon: 'wand-sparkles', label: 'Metaphor Transmutation', detail: 'Mapping abstract imagery onto concrete data structures' });
+            } else if (state.activePersonaId === 'counterfactual') {
+                steps.push({ icon: 'git-fork', label: 'Multiverse Branching', detail: 'Simulating divergent architectural failure & success paths' });
+            } else if (state.activePersonaId === 'chimera') {
+                steps.push({ icon: 'dna', label: 'Concept Splicing', detail: 'Cross-pollinating cross-domain heuristics into unified logic' });
+            } else if (lower.includes('code') || lower.includes('function') || lower.includes('bug')) {
+                steps.push({ icon: 'code-2', label: 'Syntax & Logic Check', detail: 'Structuring clean, edge-case-safe code blocks' });
+            } else {
+                steps.push({ icon: 'sparkles', label: 'Blueprint Synthesis', detail: 'Formatting structured Markdown output' });
+            }
+
+            return steps;
+        }
+
+        // ==========================================
+        // 6. CHAT RENDERING ENGINE
+        // ==========================================
+        function renderWelcomeState() {
+            const persona = PERSONAS.find(p => p.id === state.activePersonaId);
+            els.chatMessages.innerHTML = `
+                <div class="max-w-2xl mx-auto my-8 text-center space-y-5">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center text-white shadow-xl shadow-indigo-500/20">
+                        <i data-lucide="${persona.icon}" class="w-7 h-7"></i>
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">Accentia ProTech • ${persona.name}</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto leading-relaxed">
+                            ${persona.desc}. Select any experimental studio persona on the left or launch a signature simulation below.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-left pt-2">
+                        <button type="button" class="starter-chip p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition-all shadow-sm group">
+                            <div class="flex items-center gap-2 text-xs font-semibold text-amber-600 dark:text-amber-400 mb-1">
+                                <i data-lucide="hourglass" class="w-3.5 h-3.5"></i> Legacy Relic Excavation
+                            </div>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 group-hover:text-slate-900 dark:group-hover:text-white">Excavate why a "Cannot read properties of undefined" error happens in async JS and decurse it.</p>
+                        </button>
+                        <button type="button" class="starter-chip p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition-all shadow-sm group">
+                            <div class="flex items-center gap-2 text-xs font-semibold text-purple-600 dark:text-purple-400 mb-1">
+                                <i data-lucide="git-fork" class="w-3.5 h-3.5"></i> Parallel Timeline Stress-Test
+                            </div>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 group-hover:text-slate-900 dark:group-hover:text-white">Simulate 3 alternate timelines for building a real-time multiplayer app using serverless functions.</p>
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            document.querySelectorAll('.starter-chip').forEach(chip => {
+                chip.addEventListener('click', () => {
+                    const prompt = chip.querySelector('p').textContent;
+                    sendMessage(prompt);
+                });
+            });
+            lucide.createIcons();
+        }
+
+        function renderMessages() {
+            if (state.messages.length === 0) {
+                renderWelcomeState();
+                return;
+            }
+
+            els.chatMessages.innerHTML = state.messages.map((msg, index) => {
+                if (msg.role === 'user') {
+                    return `
+                        <div class="max-w-4xl mx-auto flex justify-end">
+                            <div class="max-w-[85%] sm:max-w-[75%] space-y-1">
+                                <div class="bg-indigo-600 text-white px-4 py-3 rounded-2xl rounded-tr-sm shadow-md shadow-indigo-600/10 text-sm leading-relaxed whitespace-pre-wrap">${escapeHtml(msg.text)}</div>
+                                <div class="text-[10px] text-slate-400 text-right pr-1">${msg.timestamp}</div>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    // Agent Message
+                    const renderedHtml = marked.parse(msg.text || '');
+                    const hasThoughts = state.showThoughtTrace && msg.thoughts && msg.thoughts.length > 0;
+                    const hasSources = msg.sources && msg.sources.length > 0;
+
+                    return `
+                        <div class="max-w-4xl mx-auto flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white shrink-0 mt-0.5 shadow-sm">
+                                <i data-lucide="bot" class="w-4 h-4"></i>
+                            </div>
+                            <div class="flex-1 min-w-0 space-y-2">
+                                ${hasThoughts ? `
+                                    <details class="group rounded-xl bg-slate-100/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 overflow-hidden text-xs">
+                                        <summary class="px-3.5 py-2 cursor-pointer select-none flex items-center justify-between text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 font-medium">
+                                            <span class="flex items-center gap-2">
+                                                <i data-lucide="cpu" class="w-3.5 h-3.5 text-indigo-500"></i>
+                                                Agent Reasoning & Tool Trace (${msg.thoughts.length} steps)
+                                            </span>
+                                            <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform group-open:rotate-180"></i>
+                                        </summary>
+                                        <div class="px-3.5 pb-3 pt-1 border-t border-slate-200/60 dark:border-slate-800/80 space-y-2">
+                                            ${msg.thoughts.map(step => `
+                                                <div class="flex items-start gap-2.5 text-[11px]">
+                                                    <span class="mt-0.5 text-emerald-500 shrink-0"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i></span>
+                                                    <div>
+                                                        <span class="font-semibold text-slate-700 dark:text-slate-200">${step.label}:</span>
+                                                        <span class="text-slate-500 dark:text-slate-400">${step.detail}</span>
+                                                    </div>
+                                                </div>
+                                            `).join('')}
+                                        </div>
+                                    </details>
+                                ` : ''}
+
+                                <div class="bg-white dark:bg-slate-900 border ${msg.isError ? 'border-rose-500/40' : 'border-slate-200/90 dark:border-slate-800'} px-4 py-3.5 rounded-2xl rounded-tl-sm shadow-sm text-sm text-slate-800 dark:text-slate-200 markdown-body overflow-x-auto">
+                                    ${renderedHtml}
+                                    ${msg.needsApiKey ? `
+                                        <div class="mt-3 pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+                                            <span class="text-xs text-slate-500 dark:text-slate-400">Running locally or missing an API key?</span>
+                                            <button type="button" class="open-key-from-err-btn px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs inline-flex items-center gap-1.5 shadow-sm transition-colors">
+                                                <i data-lucide="key-round" class="w-3.5 h-3.5"></i> Configure API Key
+                                            </button>
+                                        </div>
+                                    ` : ''}
+                                </div>
+
+                                ${hasSources ? `
+                                    <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                                        <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mr-1">Sources:</span>
+                                        ${msg.sources.slice(0, 4).map(src => `
+                                            <a href="${src.uri}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[11px] text-indigo-600 dark:text-indigo-400 hover:underline max-w-[200px] truncate">
+                                                <i data-lucide="external-link" class="w-2.5 h-2.5 shrink-0"></i>
+                                                <span class="truncate">${escapeHtml(src.title)}</span>
+                                            </a>
+                                        `).join('')}
+                                    </div>
+                                ` : ''}
+
+                                <div class="flex items-center gap-3 text-[10px] text-slate-400 pl-1">
+                                    <span>${msg.timestamp}</span>
+                                    <button type="button" data-msg-idx="${index}" class="copy-msg-btn hover:text-indigo-500 flex items-center gap-1 transition-colors">
+                                        <i data-lucide="copy" class="w-3 h-3"></i> Copy
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            }).join('');
+
+            // Attach copy listeners
+            document.querySelectorAll('.copy-msg-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const idx = parseInt(btn.dataset.msgIdx, 10);
+                    copyTextToClipboard(state.messages[idx].text);
+                    showToast('Response copied to clipboard');
+                });
+            });
+
+            // Attach inline API key modal trigger on auth errors
+            document.querySelectorAll('.open-key-from-err-btn').forEach(btn => {
+                btn.addEventListener('click', openApiKeyModal);
+            });
+
+            lucide.createIcons();
+            scrollToBottom();
+        }
+
+        function appendLiveThinkingIndicator(steps) {
+            const loaderId = 'agent-thinking-loader';
+            const existing = document.getElementById(loaderId);
+            if (existing) existing.remove();
+
+            const wrapper = document.createElement('div');
+            wrapper.id = loaderId;
+            wrapper.className = 'max-w-4xl mx-auto flex items-start gap-3';
+            wrapper.innerHTML = `
+                <div class="w-9 h-9 rounded-xl bg-slate-900 dark:bg-slate-950 border border-cyan-500/40 flex items-center justify-center shrink-0 mt-0.5 shadow-md shadow-cyan-500/15">
+                    <!-- Animated Circuit-T Loader Emblem -->
+                    <svg viewBox="0 0 40 40" class="w-6 h-6 overflow-visible">
+                        <rect x="4" y="6" width="32" height="7" rx="2" fill="#22d3ee" />
+                        <path d="M17 13 L17 25 L13 29 L13 34" fill="none" stroke="#22d3ee" stroke-width="2.4" stroke-linecap="round" class="circuit-trace-anim" />
+                        <path d="M23 13 L23 23 L27 27 L27 34" fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round" class="circuit-trace-anim" />
+                        <circle cx="13" cy="34" r="2.6" fill="#22d3ee" class="circuit-node-anim" />
+                        <circle cx="27" cy="34" r="2.6" fill="#f59e0b" class="circuit-node-anim circuit-node-delay" />
+                    </svg>
+                </div>
+                <div class="flex-1 min-w-0 space-y-2">
+                    ${state.showThoughtTrace ? `
+                        <div class="rounded-xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border border-indigo-500/30 p-3 space-y-2 shadow-sm">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2 text-xs font-semibold text-indigo-600 dark:text-cyan-400">
+                                    <i data-lucide="cpu" class="w-3.5 h-3.5 animate-spin"></i>
+                                    <span>Accentia ProTech Neural Engine Processing...</span>
+                                </div>
+                                <span class="text-[10px] font-mono text-amber-500 animate-pulse">SYNCING</span>
+                            </div>
+                            <div id="liveStepsContainer" class="space-y-1.5 pl-1"></div>
+                        </div>
+                    ` : ''}
+                    <div class="inline-flex items-center gap-2 bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 px-4 py-2.5 rounded-2xl rounded-tl-sm shadow-sm">
+                        <span class="text-[11px] font-mono font-semibold text-slate-500 dark:text-slate-400">Pro<span class="text-cyan-500 font-bold">T</span>ech</span>
+                        <span class="w-2 h-2 rounded-full bg-cyan-400 typing-dot"></span>
+                        <span class="w-2 h-2 rounded-full bg-indigo-500 typing-dot"></span>
+                        <span class="w-2 h-2 rounded-full bg-amber-400 typing-dot"></span>
+                    </div>
+                </div>
+            `;
+            els.chatMessages.appendChild(wrapper);
+            lucide.createIcons();
+            scrollToBottom();
+
+            // Animate simulated reasoning steps progressively while waiting for API
+            if (state.showThoughtTrace) {
+                const container = document.getElementById('liveStepsContainer');
+                steps.forEach((step, idx) => {
+                    setTimeout(() => {
+                        if (!document.getElementById('liveStepsContainer')) return;
+                        const stepEl = document.createElement('div');
+                        stepEl.className = 'flex items-center gap-2 text-[11px] text-slate-600 dark:text-slate-300 animate-fade-in';
+                        stepEl.innerHTML = `
+                            <i data-lucide="check" class="w-3 h-3 text-emerald-500 shrink-0"></i>
+                            <span class="font-medium">${step.label}:</span>
+                            <span class="text-slate-400 truncate">${step.detail}</span>
+                        `;
+                        container.appendChild(stepEl);
+                        lucide.createIcons();
+                        scrollToBottom();
+                    }, idx * 450);
+                });
+            }
+        }
+
+        function scrollToBottom() {
+            els.chatMessages.scrollTop = els.chatMessages.scrollHeight;
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function copyTextToClipboard(text) {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+        }
+
+        // ==========================================
+        // 7. GEMINI API INTEGRATION (RESILIENT + FALLBACKS)
+        // ==========================================
+        function buildSanitizedContents(conversationHistory) {
+            // Exclude error messages and ensure strictly alternating user/model roles starting with 'user'
+            const validMsgs = conversationHistory.filter(m => !m.isError && m.text && m.text.trim().length > 0);
+            const contents = [];
+
+            for (const msg of validMsgs) {
+                const role = msg.role === 'user' ? 'user' : 'model';
+                if (contents.length === 0 && role !== 'user') {
+                    continue; // Gemini requires history to start with a 'user' turn
+                }
+                if (contents.length > 0 && contents[contents.length - 1].role === role) {
+                    // Merge consecutive messages of the same role to prevent 400 INVALID_ARGUMENT
+                    contents[contents.length - 1].parts[0].text += `\n\n${msg.text}`;
+                } else {
+                    contents.push({
+                        role: role,
+                        parts: [{ text: msg.text }]
+                    });
+                }
+            }
+            return contents;
+        }
+
+        async function callGeminiAgent(conversationHistory, systemInstruction, useSearch) {
+            // Exact canvas-compatible empty string declaration so host runtime can inject key automatically
+            const apiKey = "";
+            const savedCustomKey = (localStorage.getItem('accentia_gemini_api_key') || '').trim();
+            const activeKey = savedCustomKey || apiKey;
+
+            const modelsToTry = [
+                'gemini-2.5-flash',
+                'gemini-2.5-flash-preview-09-2025',
+                'gemini-2.0-flash'
+            ];
+
+            const contents = buildSanitizedContents(conversationHistory);
+            let includeSearchTool = Boolean(useSearch);
+            let lastError = null;
+
+            for (const modelName of modelsToTry) {
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${activeKey}`;
+                const delays = [1000, 2000, 4000];
+
+                for (let attempt = 0; attempt <= delays.length; attempt++) {
+                    try {
+                        const payload = {
+                            contents: contents,
+                            systemInstruction: {
+                                parts: [{ text: systemInstruction }]
+                            },
+                            generationConfig: {
+                                temperature: 0.85
+                            }
+                        };
+
+                        if (includeSearchTool) {
+                            payload.tools = [{ google_search: {} }];
+                        }
+
+                        const response = await fetch(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+
+                        if (!response.ok) {
+                            let errDetail = '';
+                            try {
+                                const errJson = await response.json();
+                                errDetail = errJson?.error?.message || '';
+                            } catch (_) {}
+
+                            const err = new Error(errDetail || `HTTP ${response.status}`);
+                            err.status = response.status;
+
+                            // If 400 occurs while search grounding tool is attached, retry immediately without tools
+                            if (response.status === 400 && includeSearchTool) {
+                                includeSearchTool = false;
+                                continue;
+                            }
+
+                            // If 404 model not found, break inner loop to fall back to next model
+                            if (response.status === 404) {
+                                throw err;
+                            }
+
+                            // Do not retry auth errors (401/403) or unrecoverable 400s
+                            if (response.status === 400 || response.status === 401 || response.status === 403) {
+                                throw err;
+                            }
+
+                            // Retry transient 429 / 500 / 503 errors with backoff
+                            if (attempt < delays.length) {
+                                await new Promise(resolve => setTimeout(resolve, delays[attempt]));
+                                continue;
+                            }
+                            throw err;
+                        }
+
+                        const result = await response.json();
+                        const candidate = result.candidates?.[0];
+                        const parts = candidate?.content?.parts || [];
+                        const text = parts.map(p => p.text || '').join('').trim();
+
+                        if (!text) {
+                            throw new Error('Empty response returned from Gemini model');
+                        }
+
+                        // Extract grounding citations if available
+                        let sources = [];
+                        const groundingMetadata = candidate.groundingMetadata;
+                        if (groundingMetadata && groundingMetadata.groundingAttributions) {
+                            sources = groundingMetadata.groundingAttributions
+                                .map(attr => ({
+                                    uri: attr.web?.uri,
+                                    title: attr.web?.title
+                                }))
+                                .filter(s => s.uri && s.title);
+                        }
+
+                        return { text, sources };
+                    } catch (err) {
+                        lastError = err;
+                        // Try next fallback model on 404
+                        if (err.status === 404) {
+                            break;
+                        }
+                        // Stop immediately on auth or bad-request errors
+                        if (err.status === 400 || err.status === 401 || err.status === 403) {
+                            throw err;
+                        }
+                        if (attempt === delays.length) {
+                            break;
+                        }
+                    }
+                }
+            }
+
+            throw lastError || new Error('Unable to reach Gemini API');
+        }
+
+        // ==========================================
+        // 8. SEND MESSAGE WORKFLOW
+        // ==========================================
+        async function sendMessage(rawText) {
+            const text = rawText.trim();
+            if (!text || state.isGenerating) return;
+
+            state.isGenerating = true;
+            els.sendBtn.disabled = true;
+            els.userInput.value = '';
+            autoResizeTextarea(els.userInput);
+
+            // Add user message
+            state.messages.push({
+                role: 'user',
+                text: text,
+                timestamp: getCurrentTime()
+            });
+            renderMessages();
+
+            // Generate reasoning steps & show live progress
+            const thoughtSteps = generateAgentThoughtSteps(text);
+            appendLiveThinkingIndicator(thoughtSteps);
+
+            try {
+                const { text: replyText, sources } = await callGeminiAgent(
+                    state.messages,
+                    state.systemPrompt,
+                    state.useWebSearch
+                );
+
+                state.messages.push({
+                    role: 'model',
+                    text: replyText,
+                    thoughts: thoughtSteps,
+                    sources: sources,
+                    timestamp: getCurrentTime()
+                });
+            } catch (error) {
+                const statusBadge = error.status ? ` (HTTP ${error.status})` : '';
+                const detailMsg = error.message ? `\n> **Diagnostic:** ${error.message}` : '';
+                const isAuthOrKeyIssue = error.status === 400 || error.status === 401 || error.status === 403 || (error.message && /api key/i.test(error.message));
+
+                state.messages.push({
+                    role: 'model',
+                    isError: true,
+                    needsApiKey: isAuthOrKeyIssue,
+                    text: `⚠️ **Connection Error${statusBadge}:** I encountered an issue reaching the Gemini API.${detailMsg}\n\nPlease check your connection or configure your Gemini API key if you are running this file outside the preview environment.`,
+                    thoughts: thoughtSteps,
+                    sources: [],
+                    timestamp: getCurrentTime()
+                });
+            } finally {
+                state.isGenerating = false;
+                els.sendBtn.disabled = false;
+                renderMessages();
+                els.userInput.focus();
+            }
+        }
+
+        // ==========================================
+        // 9. EVENT LISTENERS & INITIALIZATION
+        // ==========================================
+        function initAmbientCanvas() {
+            const canvas = document.getElementById('ambientCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            // Create responsive neural particles
+            const particleCount = Math.min(48, Math.floor((width * height) / 26000));
+            const particles = Array.from({ length: particleCount }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                vx: (Math.random() - 0.5) * 0.45,
+                vy: (Math.random() - 0.5) * 0.45,
+                radius: Math.random() * 1.8 + 1.1,
+                isGold: Math.random() > 0.78
+            }));
+
+            let gridOffset = 0;
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                const isDark = document.documentElement.classList.contains('dark');
+
+                // Subtle drifting architectural circuit grid
+                gridOffset = (gridOffset + 0.18) % 60;
+                ctx.strokeStyle = isDark ? 'rgba(99, 102, 241, 0.055)' : 'rgba(79, 70, 229, 0.045)';
+                ctx.lineWidth = 1;
+                const step = 60;
+
+                ctx.beginPath();
+                for (let x = gridOffset; x < width; x += step) {
+                    ctx.moveTo(x, 0);
+                    ctx.lineTo(x, height);
+                }
+                for (let y = gridOffset; y < height; y += step) {
+                    ctx.moveTo(0, y);
+                    ctx.lineTo(width, y);
+                }
+                ctx.stroke();
+
+                // Update & draw neural nodes + synaptic connections
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    if (p.x < 0 || p.x > width) p.vx *= -1;
+                    if (p.y < 0 || p.y > height) p.vy *= -1;
+
+                    // Draw node
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    if (p.isGold) {
+                        ctx.fillStyle = isDark ? 'rgba(251, 191, 36, 0.55)' : 'rgba(217, 119, 6, 0.45)';
+                    } else {
+                        ctx.fillStyle = isDark ? 'rgba(34, 211, 238, 0.5)' : 'rgba(79, 70, 229, 0.4)';
+                    }
+                    ctx.fill();
+
+                    // Connect nearby nodes
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const p2 = particles[j];
+                        const dx = p.x - p2.x;
+                        const dy = p.y - p2.y;
+                        const dist = Math.hypot(dx, dy);
+
+                        if (dist < 135) {
+                            const alpha = (1 - dist / 135) * (isDark ? 0.16 : 0.12);
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(p2.x, p2.y);
+                            ctx.strokeStyle = isDark
+                                ? `rgba(99, 102, 241, ${alpha})`
+                                : `rgba(79, 70, 229, ${alpha})`;
+                            ctx.lineWidth = 0.9;
+                            ctx.stroke();
+                        }
+                    }
+                }
+
+                requestAnimationFrame(animate);
+            }
+
+            animate();
+        }
+
+        function updateThemeToggleLabel() {
+            const label = document.getElementById('themeToggleLabel');
+            if (!label) return;
+            const isDark = document.documentElement.classList.contains('dark');
+            label.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+        }
+
+        function openApiKeyModal() {
+            const modal = document.getElementById('apiKeyModal');
+            const input = document.getElementById('customApiKeyInput');
+            if (!modal || !input) return;
+            input.value = localStorage.getItem('accentia_gemini_api_key') || '';
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            input.focus();
+        }
+
+        function closeApiKeyModal() {
+            const modal = document.getElementById('apiKeyModal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function updateApiKeyStatusIndicator() {
+            const dot = document.getElementById('apiKeyStatusDot');
+            if (!dot) return;
+            const hasCustom = Boolean((localStorage.getItem('accentia_gemini_api_key') || '').trim());
+            dot.className = hasCustom
+                ? 'w-1.5 h-1.5 rounded-full bg-amber-400'
+                : 'w-1.5 h-1.5 rounded-full bg-emerald-500';
+            dot.title = hasCustom ? 'Custom API Key Active' : 'Runtime Key Ready';
+        }
+
+        function init() {
+            // Configure Marked.js options
+            marked.setOptions({
+                breaks: true,
+                gfm: true
+            });
+
+            // Initialize ambient background canvas
+            initAmbientCanvas();
+
+            // Dismiss startup splash screen smoothly after logo animation
+            const splash = document.getElementById('splashScreen');
+            const splashStatus = document.getElementById('splashStatusText');
+            if (splash) {
+                setTimeout(() => {
+                    if (splashStatus) splashStatus.textContent = 'Calibrating Circuit-T Matrix...';
+                }, 650);
+                setTimeout(() => {
+                    splash.classList.add('opacity-0', 'scale-105', 'pointer-events-none');
+                    setTimeout(() => splash.remove(), 700);
+                }, 1650);
+            }
+
+            // Render initial UI
+            renderPersonas();
+            renderQuickTasks();
+            els.systemPromptInput.value = state.systemPrompt;
+            renderWelcomeState();
+            updateThemeToggleLabel();
+            updateApiKeyStatusIndicator();
+
+            // API Key Modal Controls
+            const openKeyBtn = document.getElementById('openApiKeyModalBtn');
+            const closeKeyBtn = document.getElementById('closeApiKeyModalBtn');
+            const cancelKeyBtn = document.getElementById('cancelApiKeyBtn');
+            const saveKeyBtn = document.getElementById('saveApiKeyBtn');
+            const clearKeyBtn = document.getElementById('clearApiKeyBtn');
+            const apiKeyModal = document.getElementById('apiKeyModal');
+
+            if (openKeyBtn) openKeyBtn.addEventListener('click', openApiKeyModal);
+            if (closeKeyBtn) closeKeyBtn.addEventListener('click', closeApiKeyModal);
+            if (cancelKeyBtn) cancelKeyBtn.addEventListener('click', closeApiKeyModal);
+            if (apiKeyModal) {
+                apiKeyModal.addEventListener('click', (e) => {
+                    if (e.target === apiKeyModal) closeApiKeyModal();
+                });
+            }
+            if (saveKeyBtn) {
+                saveKeyBtn.addEventListener('click', () => {
+                    const val = document.getElementById('customApiKeyInput').value.trim();
+                    if (val) {
+                        localStorage.setItem('accentia_gemini_api_key', val);
+                        showToast('Custom Gemini API key saved');
+                    } else {
+                        localStorage.removeItem('accentia_gemini_api_key');
+                        showToast('Switched back to default runtime key');
+                    }
+                    updateApiKeyStatusIndicator();
+                    closeApiKeyModal();
+                });
+            }
+            if (clearKeyBtn) {
+                clearKeyBtn.addEventListener('click', () => {
+                    localStorage.removeItem('accentia_gemini_api_key');
+                    document.getElementById('customApiKeyInput').value = '';
+                    updateApiKeyStatusIndicator();
+                    closeApiKeyModal();
+                    showToast('Saved API key cleared');
+                });
+            }
+
+            // Chat Form Submit
+            els.chatForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                sendMessage(els.userInput.value);
+            });
+
+            // Enter to send, Shift+Enter for newline
+            els.userInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendMessage(els.userInput.value);
+                }
+            });
+
+            els.userInput.addEventListener('input', () => {
+                autoResizeTextarea(els.userInput);
+            });
+
+            // System Prompt live update
+            let promptDebounce;
+            els.systemPromptInput.addEventListener('input', () => {
+                state.systemPrompt = els.systemPromptInput.value;
+                clearTimeout(promptDebounce);
+                els.promptSavedBadge.classList.remove('opacity-0');
+                promptDebounce = setTimeout(() => {
+                    els.promptSavedBadge.classList.add('opacity-0');
+                }, 1500);
+            });
+
+            // Module toggles
+            els.toggleWebSearch.addEventListener('change', (e) => {
+                state.useWebSearch = e.target.checked;
+                showToast(state.useWebSearch ? 'Live Web Grounding enabled' : 'Live Web Grounding disabled');
+            });
+
+            els.toggleThoughtTrace.addEventListener('change', (e) => {
+                state.showThoughtTrace = e.target.checked;
+                renderMessages();
+            });
+
+            // Quick Tasks Management
+            els.toggleAddTaskBtn.addEventListener('click', () => {
+                els.addTaskForm.classList.toggle('hidden');
+                els.newTaskTitle.focus();
+            });
+
+            els.cancelAddTaskBtn.addEventListener('click', () => {
+                els.addTaskForm.classList.add('hidden');
+                els.newTaskTitle.value = '';
+                els.newTaskPrompt.value = '';
+            });
+
+            els.saveTaskBtn.addEventListener('click', () => {
+                const title = els.newTaskTitle.value.trim();
+                const prompt = els.newTaskPrompt.value.trim();
+                if (!title || !prompt) {
+                    showToast('Please enter both a label and prompt');
+                    return;
+                }
+                state.customTasks.push({ title, prompt });
+                els.newTaskTitle.value = '';
+                els.newTaskPrompt.value = '';
+                els.addTaskForm.classList.add('hidden');
+                renderQuickTasks();
+                showToast('Custom quick action added');
+            });
+
+            // Reset Conversation
+            els.clearChatBtn.addEventListener('click', () => {
+                state.messages = [];
+                renderWelcomeState();
+                closeMobileSidebar();
+                showToast('Conversation reset');
+            });
+
+            // Export / Copy Full Transcript
+            els.exportChatBtn.addEventListener('click', () => {
+                if (state.messages.length === 0) {
+                    showToast('No messages to copy yet');
+                    return;
+                }
+                const transcript = state.messages
+                    .map(m => `[${m.timestamp}] ${m.role === 'user' ? 'You' : 'Agent'}:\n${m.text}`)
+                    .join('\n\n---\n\n');
+                copyTextToClipboard(transcript);
+                showToast('Full transcript copied to clipboard');
+            });
+
+            // Theme Toggle
+            els.themeToggleBtn.addEventListener('click', () => {
+                const html = document.documentElement;
+                if (html.classList.contains('dark')) {
+                    html.classList.remove('dark');
+                    html.classList.add('light');
+                    showToast('Switched to Light Mode');
+                } else {
+                    html.classList.remove('light');
+                    html.classList.add('dark');
+                    showToast('Switched to Dark Mode');
+                }
+                updateThemeToggleLabel();
+            });
+
+            // Mobile Sidebar Controls
+            els.openSidebarBtn.addEventListener('click', openMobileSidebar);
+            els.closeSidebarBtn.addEventListener('click', closeMobileSidebar);
+            els.sidebarBackdrop.addEventListener('click', closeMobileSidebar);
+
+            lucide.createIcons();
+        }
+
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
