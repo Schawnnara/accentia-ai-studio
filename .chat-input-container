@@ -1,0 +1,15 @@
+/* Ensure the app container uses dynamic mobile height */
+.app-container, body, html {
+  height: 100dvh; /* Dynamic viewport height that adapts when mobile keyboard opens */
+  overflow: hidden;
+}
+
+/* Keep the chat input pinned and fully visible on mobile */
+.chat-input-container {
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+  background: var(--bg-color);
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  z-index: 100;
+}
